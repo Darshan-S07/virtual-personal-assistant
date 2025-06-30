@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- <script src="{{ url_for('static', filename='js/script.js') }}" defer></script> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<div style="margin-top: 20px;">
+    <a href="/logout" style="color: #00ffff; text-decoration: none; font-size: 1.2rem;">Logout</a>
+</div>
+<body class="jarvis-theme">
+    <div class="assistant-interface">
+        <select id="language-select">
+            <option value="en" selected>English (US)</option>
+                <option value="es-ES">Spanish (Spain)</option>
+                <option value="fr-FR">French (France)</option>
+                <option value="de-DE">German (Germany)</option>
+                <option value="zh-CN">Chinese (Mandarin)</option>
+                <option value="hi-IN">Hindi (India)</option>
+                <option value="kn-IN">Kannada</option>
+                <option value="te-IN">Telegu</option>
+                <option value="ta-IN">Tamil</option>
+                <option value="ml-IN">Malayalam</option>
+            <!-- Add more language options here -->
+        </select>
+        <h1>Welcome, {{ assistant_name }}!</h1>
+        <div class="chat-container">
+            <div class="chat-log" id="chat-log"></div>
+            <div class="alert-div" id="alert-div"></div>
+            <div class="input-container">
+                <input type="text" id="user-input" placeholder="Type your message here..." style="width:90%;">
+                <button id="send-btn" style="width: 10%;margin-bottom:10px;">Send</button>
+                <div class="mic" id="mic-button">
+                    <div class="wave"></div>
+                    <i class="fas fa-microphone"></i>
+                </div>
+            </div>
+        </div>
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+        <!-- Logout Button -->
+         
+    </div>
+</body>
+</html>

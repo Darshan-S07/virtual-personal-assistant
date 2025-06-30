@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Personal Assistant - Login</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="jarvis-theme">
+    <div class="login-container container">
+        <h1>Virtual Personal Assistant</h1>
+        <h2>Login</h2>
+        <!-- Alert Div -->
+        {% if error %}
+        <div class="alert alert-error">
+            <span style="position:absolute;top:0;left:90%;color:white;font-size:100px;cursor:pointer;" onclick="this.parentElement.style.display='none';">&times;</span>
+            {{ error }}
+        </div>
+        {% endif %}
+        <form action="/login" method="POST">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="/signup">Sign up</a></p>
+    </div>
+</body>
+</html>

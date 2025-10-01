@@ -9,6 +9,8 @@ import datetime
 import time
 import requests
 import webbrowser
+import os
+from dotenv import load_dotenv
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
 app.config['SECRET_KEY'] = 'your_secret_key'
@@ -25,6 +27,8 @@ app.app_context().push()
 with app.app_context():
     db.create_all()
 global username
+load_dotenv()
+
 @app.route('/')
 def index():
     return redirect(url_for('login'))
@@ -32,8 +36,9 @@ reminders = []
 to_do_list = []
 usernames=[]
 assistantname={}
-WEATHER_API_KEY = "942e1fd232659ac026150a3654c66427"
-NEWS_API_KEY = "7c89f72713ff4ba79b534fca0c7beca8"
+WEATHER_API_KEY = os.getenv("WEATHER_API_KEY")
+NEWS_API_KEY = os.getenv("NEWS_API_KEY")
+GOOGLE_API_KEY=os.getenv("GOOGLE_API_KEY")
 def manage_reminders(data):
     """
     Function to manage reminders like setting and displaying them.
@@ -140,7 +145,7 @@ def process_input():
         response=f"Searching for {query}..."
     else:
         # response = "Sorry, I didn't understand that. Please try again later."
-        genai.configure(api_key="AIzaSyBGAJOljP6RouqMa6S50KX0pjB7sGY1i0w")
+        genai.configure(api_key=GOOGLE_API_KEY)
         model = genai.GenerativeModel("gemini-1.5-flash")
         response = model.generate_content(user_input).text
 
